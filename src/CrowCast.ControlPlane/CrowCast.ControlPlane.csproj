@@ -9,7 +9,7 @@
   <ItemGroup>
     <InternalsVisibleTo Include="CrowCast.Tests" />
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
-    <PackageReference Include="Grpc.AspNetCore" Version="2.83.0" />
+    <PackageReference Include="Grpc.AspNetCore" Version="2.85.0" />
     <ProjectReference Include="..\CrowCast.ControlPlane.Protocol\CrowCast.ControlPlane.Protocol.csproj" />
     <ProjectReference Include="..\CrowCast.Observability\CrowCast.Observability.csproj" />
   </ItemGroup>
