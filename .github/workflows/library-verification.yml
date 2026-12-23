@@ -22,7 +22,7 @@ jobs:
       # Verification identity only. Private publisher versions come from its own authoritative run.
       PACKAGE_VERSION: 0.0.0-verify.${{ github.run_id }}.${{ github.run_attempt }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
           persist-credentials: false
