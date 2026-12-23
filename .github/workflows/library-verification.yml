@@ -45,6 +45,8 @@ jobs:
         run: python eng/verify.py build
       - name: Test existing suites and enforce measured library-only coverage gates
         run: python eng/verify.py test
+      - name: Validate NuGet packages from the verification build
+        run: python eng/verify.py pack
       - name: Run analyzers
         run: python eng/verify.py analyzers
       - name: Require complete restored dependency and vulnerability evidence
