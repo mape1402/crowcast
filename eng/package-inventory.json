@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "repository": "mape1402/crowcast",
+  "evaluatedSourceSha": "5b6482d2a6f7aba249de998dab683ae3ec32ed2b",
+  "packages": [
+    {
+      "id": "CrowCast",
+      "project": "src/CrowCast/CrowCast.csproj",
+      "kind": "library",
+      "frameworks": [
+        "net8.0",
+        "net9.0",
+        "net10.0"
+      ]
+    },
+    {
+      "id": "CrowCast.Akka",
+      "project": "src/CrowCast.Akka/CrowCast.Akka.csproj",
+      "kind": "library",
+      "frameworks": [
+        "net8.0",
+        "net9.0",
+        "net10.0"
+      ]
+    },
+    {
+      "id": "CrowCast.ControlPlane",
+      "project": "src/CrowCast.ControlPlane/CrowCast.ControlPlane.csproj",
+      "kind": "library",
+      "frameworks": [
+        "net8.0",
+        "net9.0",
+        "net10.0"
+      ]
+    },
+    {
+      "id": "CrowCast.ControlPlane.Client",
+      "project": "src/CrowCast.ControlPlane.Client/CrowCast.ControlPlane.Client.csproj",
+      "kind": "library",
+      "frameworks": [
+        "net8.0",
+        "net9.0",
+        "net10.0"
+      ]
+    },
+    {
+      "id": "CrowCast.ControlPlane.Protocol",
+      "project": "src/CrowCast.ControlPlane.Protocol/CrowCast.ControlPlane.Protocol.csproj",
+      "kind": "library",
+      "frameworks": [
+        "net8.0",
+        "net9.0",
+        "net10.0"
+      ]
+    },
+    {
+      "id": "CrowCast.ControlPlane.WebUI",
+      "project": "src/CrowCast.ControlPlane.WebUI/CrowCast.ControlPlane.WebUI.csproj",
+      "kind": "library",
+      "frameworks": [
+        "net10.0"
+      ]
+    },
+    {
+      "id": "CrowCast.Observability",
+      "project": "src/CrowCast.Observability/CrowCast.Observability.csproj",
+      "kind": "library",
+      "frameworks": [
+        "net8.0",
+        "net9.0",
+        "net10.0"
+      ]
+    },
+    {
+      "id": "CrowCast.WebUI",
+      "project": "src/CrowCast.WebUI/CrowCast.WebUI.csproj",
+      "kind": "library",
+      "frameworks": [
+        "net10.0"
+      ]
+    },
+    {
+      "id": "CrowCast.WebUI.Shell",
+      "project": "src/CrowCast.WebUI.Shell/CrowCast.WebUI.Shell.csproj",
+      "kind": "library",
+      "frameworks": [
+        "net10.0"
+      ]
+    }
+  ],
+  "excludedProjects": [
+    "samples/CrowCast.ControlPlane.Sample/CrowCast.ControlPlane.Sample.csproj",
+    "samples/CrowCast.Sample/CrowCast.Sample.csproj",
+    "samples/CrowCast.WebUI.Sample/CrowCast.WebUI.Sample.csproj",
+    "tests/CrowCast.Tests/CrowCast.Tests.csproj",
+    "eng/SymbolVerification/SymbolVerification.csproj",
+    "tests/CrowCast.SymbolVerification.Tests/CrowCast.SymbolVerification.Tests.csproj"
+  ],
+  "testProjects": [
+    "tests/CrowCast.Tests/CrowCast.Tests.csproj",
+    "tests/CrowCast.SymbolVerification.Tests/CrowCast.SymbolVerification.Tests.csproj"
+  ],
+  "verificationFrameworks": [
+    "net8.0",
+    "net9.0",
+    "net10.0"
+  ],
+  "testFrameworks": [
+    "net10.0"
+  ],
+  "coverage": {
+    "existingWorkflowFloor": null,
+    "lineMinimum": 70,
+    "branchMinimum": 58,
+    "assemblies": [
+      "CrowCast",
+      "CrowCast.Akka",
+      "CrowCast.ControlPlane",
+      "CrowCast.ControlPlane.Client",
+      "CrowCast.ControlPlane.Protocol",
+      "CrowCast.ControlPlane.WebUI",
+      "CrowCast.Observability",
+      "CrowCast.WebUI",
+      "CrowCast.WebUI.Shell"
+    ],
+    "proposalBasis": "No original numeric floor. Original unmodified 113-test suite measures3202/4511lines and1194/2054branches across all nine shipping assemblies, including generated protocol code. Proposed integer floors70/58 require paired technical review; not acceptance or publication authority.",
+    "collector": "existing pinned coverlet.collector6.0.4"
+  },
+  "versionProviders": {
+    "preserveExplicitDependencies": true,
+    "preserveSourceVersion": true,
+    "publicVersionSelected": false
+  },
+  "symbolFormat": "snupkg",
+  "publicationEnabledByInventory": false
+}
