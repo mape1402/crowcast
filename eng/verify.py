@@ -13,7 +13,8 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 FRAMEWORKS = ('net10.0',)
-COVERAGE_POLICY = json.loads((ROOT / 'eng/package-inventory.json').read_text())['coverage']
+INVENTORY = json.loads((ROOT / 'eng/package-inventory.json').read_text())
+COVERAGE_POLICY = INVENTORY['coverage']
 MINIMUMS = {'lines': Decimal(str(COVERAGE_POLICY['lineMinimum'])),
             'branches': Decimal(str(COVERAGE_POLICY['branchMinimum']))}
 
@@ -113,9 +114,26 @@ def test(version):
                       'branchMinimum': str(MINIMUMS['branches'])}), flush=True)
 
 
+def pack(version):
+    """Validate that every shipping project produces both packages from the verified build."""
+    with tempfile.TemporaryDirectory(prefix='crowcast-pack-') as temporary:
+        for package in INVENTORY['packages']:
+            package_id = package['id']
+            output = Path(temporary) / package_id
+            run(['dotnet', 'pack', package['project'], '-c', 'Release', '--no-build',
+                 '--no-restore', '--output', str(output), '-m:1', '-nr:false', *version])
+            primary = list(output.glob(f'{package_id}.*.nupkg'))
+            if len(primary) != 1 or not primary[0].stat().st_size:
+                raise ValueError(f'Missing or invalid validation package for {package_id}.')
+            symbols = primary[0].with_suffix('.snupkg')
+            if not symbols.is_file() or not symbols.stat().st_size:
+                raise ValueError(f'Missing or empty validation symbols for {package_id}.')
+            print(f'Validated {primary[0].name} and {symbols.name}.', flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('stage', choices=['restore', 'build', 'test', 'analyzers'])
+    parser.add_argument('stage', choices=['restore', 'build', 'test', 'pack', 'analyzers'])
     parser.add_argument('--version', help='Verification-only override; never a publication authorization.')
     args = parser.parse_args()
     version = version_arguments(args.version)
@@ -124,6 +142,8 @@ def main():
              '-p:NuGetAuditLevel=low', '-p:TreatWarningsAsErrors=true', '-m:1', '-nr:false', *version])
     elif args.stage == 'build':
         run(['dotnet', 'build', 'CrowCast.sln', '-c', 'Release', '--no-restore', '-m:1', '-nr:false', *version])
+    elif args.stage == 'pack':
+        pack(version)
     elif args.stage == 'analyzers':
         run(['dotnet', 'build', 'CrowCast.sln', '-c', 'Release', '--no-restore', '-m:1', '-nr:false',
              '--no-incremental', '-p:RunAnalyzers=true', '-p:RunAnalyzersDuringBuild=true', '-p:TreatWarningsAsErrors=true', *version])
