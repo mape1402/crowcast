@@ -1,6 +1,6 @@
 # CrowCast
 
-[![Build](https://github.com/mape1402/crowcast/actions/workflows/build-and-release.yml/badge.svg)](https://github.com/mape1402/crowcast/actions/workflows/build-and-release.yml)
+[![Build](https://github.com/mape1402/crowcast/actions/workflows/library-verification.yml/badge.svg)](https://github.com/mape1402/crowcast/actions/workflows/library-verification.yml)
 [![NuGet](https://img.shields.io/nuget/v/CrowCast.svg)](https://www.nuget.org/packages/CrowCast)
 [![Downloads](https://img.shields.io/nuget/dt/CrowCast.svg)](https://www.nuget.org/packages/CrowCast)
 ![Coverage](https://img.shields.io/badge/coverage-100%25-brightgreen)
@@ -625,3 +625,10 @@ The library targets .NET 8, .NET 9, and .NET 10. The test suite maintains 100% l
 ## License
 
 CrowCast is licensed under the [MIT License](LICENSE).
+
+## Delivery verification
+
+PR/main and release-source workflows are read-only. The private controller owns
+exact-source publication and accepted final release gates. The nine evaluated
+packages retain their original21framework pairs and snupkg contract. Proposed
+70/58 coverage gates use all nine original assemblies. See docs/delivery-verification.md.
